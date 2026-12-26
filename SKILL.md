@@ -12,6 +12,8 @@ Turn a working prototype into something safe to put in front of users. The aim i
 1. **Read the app.** Identify the stack, hosting, database, auth, payments, any AI model calls, and what is already done. Ask about expected users only if the code and the conversation do not settle it.
 2. **Pick the scope.** A request about one area ("my site is slow", "is auth safe?") gets that section only. "Production ready" gets everything, in the tier order below.
 3. **Audit before editing.** For each item, record: done, missing, not applicable, or unverified, with a file or a measurement as evidence. Do not mark something done because a package is installed.
+   - **Prefer running over reading.** Where possible, start a throwaway copy with a local database and stubbed email, AI and payments, then attack it. Configured protection is often not switched on, and only a request proves it. Never run these tests against the live app or real data.
+   - **Check you have the right version.** Compare the running copy, the repo and the live site before trusting any of them.
 4. **Fix by tier.** Finish tier 1 before starting tier 2. Keep changes small and separate so each can be reverted.
 5. **Prove it.** Run the build and tests. Re-measure anything claimed as faster.
 6. **Report** in the format at the end.
@@ -28,7 +30,7 @@ If the user asked only for a review, change nothing. Ask before anything that co
 - **Passwords.** Prefer the framework's or a managed auth provider. If the app hashes them itself, use Argon2id through a maintained library with current OWASP parameters.
 - **Injection.** Parameterised queries everywhere, server-side input validation, and escaped output.
 - **Cookies.** Session cookies use `HttpOnly`, `Secure` and `SameSite`. Add CSRF protection where cookies authenticate state-changing requests.
-- **Rate limits.** Start with login, signup, password reset, and anything that costs money per call. Return 429.
+- **Rate limits.** Start with login, signup, password reset, change password, anything that sends an email, and anything that costs money per call. Return 429. Send more requests than the limit and confirm the 429: a default limit often does nothing until its middleware is added. Limit email and AI routes per user as well as per IP.
 - **Dependencies.** Run the ecosystem's audit command. Fix reachable high-severity issues; do not force major upgrades blindly.
 
 ### Data and money
@@ -48,14 +50,14 @@ If the user asked only for a review, change nothing. Ask before anything that co
 
 - **Prompt injection.** Treat retrieved pages, files and user text as data. Limit what tools the model can call, and require confirmation for actions that cannot be undone.
 - **Model API down or slow.** Timeout, limited retries with backoff, then a fallback model or an honest error.
-- **Token limits.** Handle long inputs deliberately, by trimming, summarising or refusing. Cap output and per-user usage.
+- **Token limits.** Handle long inputs deliberately, by trimming, summarising or refusing. Cap output and per-user usage. Count usage in its own record: a cap that counts saved results can be reset by deleting them.
 - **Evals.** A small set of real cases with expected results, run whenever a prompt or model changes.
 
 ## Tier 2: first weeks
 
 ### Testing and delivery
 
-- CI runs lint, type check, tests and build on each push.
+- CI runs lint, type check, tests and build on each push. Look at the latest runs, not only the config file: jobs may be failing or not starting at all. Check whether deploys wait for CI.
 - A few integration tests on the paths that matter (signup, the core action, payment), a smoke test after deploy, and a regression test for each bug fixed. These beat chasing a coverage number.
 - A staging environment, and rollback that has been tried once. Automatic rollback needs a health signal that can be trusted. Database migrations need their own plan, since rolling back code does not roll back data.
 - Test on a real phone and with slow-network throttling.
@@ -63,7 +65,7 @@ If the user asked only for a review, change nothing. Ask before anything that co
 
 ### Visibility
 
-- Structured logs with a request ID, and no passwords, tokens or personal data in them.
+- Structured logs with a request ID, and no passwords, tokens or personal data in them. Validation errors are the usual leak: submit a bad password and search the logs for it.
 - Uptime check and alerts that reach a person. Alert on what users feel, not on every metric.
 - Watch p95 latency as well as the average, because averages hide the slow users.
 - Timeouts on every outbound call.
