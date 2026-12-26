@@ -31,18 +31,20 @@ If the user asked only for a review, change nothing. Ask before anything that co
 - **Injection.** Parameterised queries everywhere, server-side input validation, and escaped output.
 - **Cookies.** Session cookies use `HttpOnly`, `Secure` and `SameSite`. Add CSRF protection where cookies authenticate state-changing requests.
 - **Rate limits.** Start with login, signup, password reset, change password, anything that sends an email, and anything that costs money per call. Return 429. Send more requests than the limit and confirm the 429: a default limit often does nothing until its middleware is added. Limit email and AI routes per user as well as per IP.
+- **Uploads.** Limit size and count on the server and at the proxy, and reject oversized files before reading them into memory. Check the real file type, not only the name. Resize and compress images, strip location data, store files outside the app server, and never serve them as runnable pages.
 - **Dependencies.** Run the ecosystem's audit command. Fix reachable high-severity issues; do not force major upgrades blindly.
 
 ### Data and money
 
 - **Backups**, automatic, and **a restore that has been tried**. An untested backup is a guess.
-- **Idempotency keys** on payments and on webhook handlers, so a retry never charges twice.
+- **Idempotency keys** on payments and on webhook handlers, so a retry never charges twice. Ordinary forms need care too: disable the button while sending, and back it with a unique rule in the database, because a disabled button does not stop a retry or a second tab.
 - **Spend caps and billing alerts** on hosting, database and model APIs.
 
 ### Basics that users hit first
 
 - Signup, email verification and password reset work end to end, tested with a real inbox.
 - Real 404, 500, loading and empty states.
+- Failed requests say what went wrong, keep what the user typed, and offer Try again. Retry automatically only when repeating is safe. Test it by going offline halfway through a form.
 - Domain and SSL work. SPF, DKIM and DMARC are set if the app sends email.
 - Error tracking is on, and there is a known way to roll back a bad deploy.
 
@@ -59,6 +61,7 @@ If the user asked only for a review, change nothing. Ask before anything that co
 
 - CI runs lint, type check, tests and build on each push. Look at the latest runs, not only the config file: jobs may be failing or not starting at all. Check whether deploys wait for CI.
 - A few integration tests on the paths that matter (signup, the core action, payment), a smoke test after deploy, and a regression test for each bug fixed. These beat chasing a coverage number.
+- **Simultaneous users.** Two different tests. First, two people changing the same thing at the same moment: last seat, shared balance, same record. Check the stored result, not only the responses. Second, a short load test on staging at a few times the expected peak, watching errors, p95 and database connections. Never load test the live site or someone else's API.
 - A staging environment, and rollback that has been tried once. Automatic rollback needs a health signal that can be trusted. Database migrations need their own plan, since rolling back code does not roll back data.
 - Test on a real phone and with slow-network throttling.
 - A README covering setup, environment variables, deploy and rollback.

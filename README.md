@@ -29,9 +29,9 @@ Long launch checklists push small apps into Redis, queues and load balancers the
 
 | Area | Included |
 |---|---|
-| **Tier 1: blocks launch** | Auth and ownership on every endpoint, secrets, injection, rate limits, tested backups, payment safety, spend caps |
+| **Tier 1: blocks launch** | Auth and ownership on every endpoint, secrets, injection, rate limits, upload limits, tested backups, payment safety, spend caps |
 | **AI apps** | Prompt injection, model fallbacks, token limits, evals |
-| **Tier 2: first weeks** | CI, integration tests, staging, rollback, logs, alerts, p95 latency |
+| **Tier 2: first weeks** | CI, integration tests, simultaneous users, staging, rollback, logs, alerts, p95 latency |
 | **Speed** | Images, code, fonts, caching and queries, measured before and after |
 | **Tier 3: only with evidence** | Redis, queues, load balancing, circuit breakers, tracing, each with its trigger |
 
