@@ -67,7 +67,11 @@ It is not a penetration test, and it never declares an app secure. Anything it c
 
 [Design Polish](https://github.com/DhiranReddy/design-polish) ·
 [Site Legal Check](https://github.com/DhiranReddy/site-legal-check) ·
-[Premium Interactions](https://github.com/DhiranReddy/premium-interactions)
+[Premium Interactions](https://github.com/DhiranReddy/premium-interactions) ·
+[Immersive Storefront](https://github.com/DhiranReddy/immersive-storefront) ·
+[Remove AI Tells](https://github.com/DhiranReddy/remove-ai-tells) ·
+[Design Translator](https://github.com/DhiranReddy/design-translator) ·
+[SEO Launch](https://github.com/DhiranReddy/seo-launch)
 
 ## License
 
