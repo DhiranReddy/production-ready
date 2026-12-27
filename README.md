@@ -71,7 +71,9 @@ It is not a penetration test, and it never declares an app secure. Anything it c
 [Immersive Storefront](https://github.com/DhiranReddy/immersive-storefront) ·
 [Remove AI Tells](https://github.com/DhiranReddy/remove-ai-tells) ·
 [Design Translator](https://github.com/DhiranReddy/design-translator) ·
-[SEO Launch](https://github.com/DhiranReddy/seo-launch)
+[SEO Launch](https://github.com/DhiranReddy/seo-launch) ·
+[Site Motion](https://github.com/DhiranReddy/site-motion) ·
+[UI Library Picker](https://github.com/DhiranReddy/ui-library-picker)
 
 ## License
 
